@@ -50,10 +50,22 @@ Answer only the items relevant to projects you want considered. “Yes” should
 4. Is the source tree copied from an upstream distribution, modified, or a separate Git checkout? There is no `.git` metadata in this directory.
 5. Is the configuration safe to share publicly after checking it for device and host-specific details?
 
-## Unavailable candidate names
+## LAN_Media — owner-confirmed
 
-1. Where is the **LAN_Media** repository or project document? Please provide an accessible path or URL, and clarify whether the exact project name includes an underscore.
-2. Where is the **QKD vs PQC** project material? Is it source code, a coursework report, a research comparison, or a planned topic? Provide the report/repository and confirm your role and status.
+The owner confirms personally writing code and implementing contributions in all four areas below, and confirms there are no additional contribution areas:
+
+1. Backend development using Node.js, TypeScript, and Express.
+2. WebSocket implementation.
+3. MySQL design, queries, or integration.
+4. System architecture and frontend-backend integration.
+
+The owner explicitly approved the LAN_Media project description recorded in `PHASE_7_2B_1_PROJECT_AUDIT.md`. Preserve it without expanding its claims. The owner states that the source repository is on their Windows machine. The supplied `/home/trananhduc_20233337/Downloads/LAN_Media_Source_Code_Audit.md` was inspected and its exact source paths/functions are reflected in the skills evidence matrix. The Windows repository itself was not independently reopened here. Do not infer that the owner wrote every line or module; Git metadata in the audit report is supporting context only.
+
+No owner confirmation is recorded for additional areas. No test result, deployment, production use, metric, performance claim, user count, cloud use, or CI/CD claim is established here.
+
+## Unavailable candidate name
+
+1. Where is the **QKD vs PQC** project material? Is it source code, a coursework report, a research comparison, or a planned topic? Provide the report/repository and confirm your role and status.
 
 ## Public evidence and status across selected projects
 

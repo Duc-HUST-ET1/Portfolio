@@ -27,15 +27,15 @@ These are the only new files from this phase. The four Phase 7.1 documents were 
 
 ## Main findings
 
-- **SmartRail:** strongest DevOps/cloud-oriented candidate by source and documentation breadth. Local repositories include messaging, services, database, Compose orchestration, frontend, monitoring and test suites. Documentation explicitly limits claims: first working versions do not mean production acceptance; several workflows/features are partial/mock; no production/cloud deployment or measured outcomes were verified.
+- **SmartRail:** the original source audit found broad DevOps/cloud-relevant technical material across messaging, services, database, Compose orchestration, frontend, monitoring and tests. The owner later confirmed survey/research-only involvement and rejected it as a project; it is excluded from the portfolio Projects section. Documentation limits remain: first working versions do not mean production acceptance; several workflows/features are partial/mock; no production/cloud deployment or measured outcomes were verified.
 - **System Monitor:** strong, focused observability candidate with backend/frontend code, tests, Compose, Prometheus and Grafana configuration. It is part of the SmartRail workspace and should be separated only if the owner's contribution is distinct.
 - **xv6 kernel threads:** substantial operating-systems implementation and coursework documentation are present. Source includes lifecycle/syscall/shared-address-space work and test programs. Expected tests are documented, but no current execution log was verified. The owner's role mapping is unresolved.
 - **UEFI bootloader:** C source and EFI artifacts exist; actual QEMU/hardware boot success and tests are unverified. Source contains a personal identifier that should be reviewed before public release.
 - **Linux Kernel Build:** `.config`, generated `vmlinux`, and a compilation tutorial are present. There is no Git history, custom patch, test log, or verified boot result, so the owner's work and project depth remain unclear.
 - **xv6 networking lab:** a local uncommitted E1000 source diff and test harness are present; authorship and test outcome are unverified.
-- **LAN_Media and QKD vs PQC:** no corresponding local repository or artifact was found; the confirmation register requests exact paths/materials.
+- **LAN_Media and QKD vs PQC:** the initial Ubuntu workspace search found no corresponding local repository/artifact. LAN_Media was later confirmed by the owner as present on their Windows machine, and the supplied source audit was used for this update. QKD vs PQC remains unavailable.
 
-Recommended shortlist for owner review: SmartRail platform, System Monitor as a distinct contribution if appropriate, xv6 kernel threads, and the UEFI bootloader conditional on verified tests and privacy review. This is not approval to publish any project.
+The original audit recommended SmartRail, System Monitor as a distinct contribution if appropriate, xv6 kernel threads, and the UEFI bootloader conditional on verified tests and privacy review for owner review. The owner later clarified that SmartRail involvement was survey/research only and explicitly rejected it as a project; the original recommendation is superseded, and SmartRail is excluded from the portfolio Projects section. This is not approval to publish any other project.
 
 ## Verified sources and unresolved information
 
@@ -61,3 +61,19 @@ Unresolved across candidates: owner's project authorship and exact individual/te
 This audit is limited to accessible local repositories and documents. A missing repository is reported as unavailable, not nonexistent. Git remotes/public access were not verified. Test suites were inspected but not run for candidate projects. The Phase 7.2A Profile Blueprint was unavailable. No biography, skill records, project records, or claims were added to `src/content/`.
 
 Phase 7.2B.2 has not been started. Stop here for owner review.
+
+## Owner approval and LAN_Media documentation update
+
+Updated on 2026-12-02 after the owner explicitly approved the LAN_Media description and confirmed personally writing code and implementing contributions in four areas: Node.js/TypeScript/Express backend, WebSocket implementation, MySQL design/queries/integration, and system architecture/frontend-backend integration. The owner confirmed no additional contribution areas. The approved description is recorded verbatim in `PHASE_7_2B_1_PROJECT_AUDIT.md`; it was not expanded with new claims.
+
+LAN_Media is recorded as an owner-confirmed, source-audited candidate and added to the shortlist without ranking. The confirmation register records the owner's Windows-machine repository location. The owner supplied `/home/trananhduc_20233337/Downloads/LAN_Media_Source_Code_Audit.md`; its file/function references and reported implementation findings are represented in the skills matrix. The underlying Windows repository was not independently opened in this workspace, so findings are explicitly attributed to the supplied audit report. The earlier “not located” finding is scoped to the Ubuntu workspace and superseded for project-existence planning by the owner's confirmation. SmartRail remains excluded from the Projects section; QKD vs PQC remains unavailable.
+
+### Files updated
+
+- `docs/content-authoring/PHASE_7_2B_1_PROJECT_AUDIT.md` — recorded owner confirmation, Windows source location, source-audit limitation, and the exact approved project description.
+- `docs/content-authoring/PHASE_7_2B_1_OWNER_CONFIRMATION_REGISTER.md` — replaced the LAN_Media request for information with the four confirmed contribution areas and attribution boundaries.
+- `docs/content-authoring/PHASE_7_2B_1_SKILLS_EVIDENCE_MATRIX.md` — added four LAN_Media contribution rows with exact paths/functions stated in the supplied audit report, while marking that they were not independently rechecked against the Windows source repository.
+- `docs/content-authoring/PHASE_7_2B_1_PROJECT_SHORTLIST.md` — included LAN_Media as an unranked candidate and removed it from the unavailable-project list.
+- `docs/content-authoring/PHASE_7_2B_1_IMPLEMENTATION_REPORT.md` — recorded this update and its evidence limitation.
+
+No production application source, production project registry, prototypes, dependencies, or non-documentation files were modified. No tests, builds, or validation commands were run for this documentation-only update. The earlier verification results in this report describe the previous phase work and were not rerun. The supplied source audit reports that it did not run tests or inspect reliable recorded results; this report makes no claims about LAN_Media test success, deployment, production use, metrics, cloud, or CI/CD.

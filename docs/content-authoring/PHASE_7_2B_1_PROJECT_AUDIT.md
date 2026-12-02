@@ -15,18 +15,20 @@ The `DSVN` checkout and its nested service repositories are local and readable. 
 
 | Candidate | Local location | Implementation evidence | Documentation/tests | Current status and important limits |
 | --- | --- | --- | --- | --- |
-| SmartRail DSVN railway telemetry / OCC system | `/home/trananhduc_20233337/DSVN/` plus nested repos | **A:** local multi-repo source includes ingestion, storage, dashboard, device/user services, Expo OCC frontend, Docker Compose and System Monitor. | **A/B:** architecture/operations docs and test suites exist across backend, frontend and monitor; some GitHub test workflows exist. Tests were not run in this audit. | Docs describe first working service versions, but explicitly do not claim production acceptance or complete workflows. Deployment, operating environment, team contribution, and real operational use need confirmation. Local Git worktrees were clean at audit time. |
+| SmartRail DSVN railway telemetry / OCC system | `/home/trananhduc_20233337/DSVN/` plus nested repos | **A:** local multi-repo source includes ingestion, storage, dashboard, device/user services, Expo OCC frontend, Docker Compose and System Monitor. | **A/B:** architecture/operations docs and test suites exist across backend, frontend and monitor; some GitHub test workflows exist. Tests were not run in this audit. | The owner later confirmed survey/research-only involvement and rejected SmartRail as a portfolio project; keep it excluded from the Projects section. Repository observations remain audit context only. Docs describe first working versions, not production acceptance; deployment, operational use, and tests remain unverified. |
 | System Monitor (SmartRail subproject / possible separate case study) | `/home/trananhduc_20233337/DSVN/system-monitor/` | **A:** Fastify/Nest integration backend, React/Vite UI, SQLite, SSE, Docker Compose, Prometheus/Grafana configuration. | **A:** backend and frontend tests and E2E specs are present; README explains local and Compose flows. Not executed here. | The docs describe a local/developer monitor. No public or production deployment was verified. Treat it as a separate portfolio project only if the owner's contribution is distinct from the wider SmartRail team work. |
 | xv6-riscv kernel threads / OS-Project | `/home/trananhduc_20233337/HDH/OS-Project/` | **A:** C/RISC-V kernel changes implement clone/join/thread exit, shared address-space bookkeeping and lifecycle policies; user test programs exist. | **A/B:** architecture, lifecycle, memory ownership, setup and test docs; GitHub workflow builds xv6 but states project-level test success still needs execution in a verified environment. | Project docs describe an implemented team coursework project. No test was run here and no test log was reviewed. A pre-existing `.gitignore` modification was present; it was left untouched. Owner's identity-to-role mapping needs confirmation. |
 | UEFI bootloader (`MyBootloader`) | `/home/trananhduc_20233337/HDH/MyBootloader/` | **A:** `main.c` implements EFI filesystem scanning, boot-entry collection, launch, search and add-entry UI; `main.efi` and a QEMU boot-path EFI image exist. | **B:** `Makefile` documents a GNU-EFI build. No project README, automated tests, CI, or Git metadata found. | The built artifact's presence does not prove that it boots correctly. Runtime testing, status, authorship and permission to share are unknown. Source includes a personal identifier; review/redact it before public release. |
 | xv6 networking lab / E1000 driver | `/home/trananhduc_20233337/HDH/Networking/xv6-labs-2025/` | **A:** the checked-out xv6 tree includes `kernel/e1000.c`; its current uncommitted diff contains TX/RX descriptor-ring handling and buffer ownership changes. | **A/B:** `nettest.py`, `test-xv6.py`, `README`, and upstream lab grader are present. Tests were not run. | A pre-existing uncommitted change to `kernel/e1000.c` was observed and preserved. It is not possible to attribute the diff or claim it passes the lab. |
 | Linux Kernel Build | `/home/trananhduc_20233337/kernelbuild/linux-7.2.5/`; tutorial: `/home/trananhduc_20233337/Downloads/Tutorial 2 - Linux_Kernel_Compilation.pdf` | **A:** a Linux source tree, `.config`, generated `vmlinux` ELF, and build artifacts are present. | **B:** a kernel-compilation tutorial is present. No project-specific patch, test record, source attribution, or Git history was found. | A local built kernel artifact exists, but who configured/built it, what options were selected, whether it boots, and whether the tree is modified from its source distribution require confirmation. |
-| LAN_Media | Not located | **D:** no matching repository or project artifact found in accessible locations searched. | **D:** no README, report or test material found. | Unavailable for audit; no purpose, implementation, stack or status can be stated. |
+| LAN_Media | Source repository is on the owner's Windows machine; not available in this Ubuntu workspace. | **A — report-level source evidence:** `/home/trananhduc_20233337/Downloads/LAN_Media_Source_Code_Audit.md` documents Express/TypeScript backend modules, WebSocket chat/presence/signaling, MySQL schema/migrations/repositories, and React integration. This audit report was inspected; the repository itself was not available for independent file reinspection in this workspace. | **Owner-confirmed:** owner states they personally wrote code and implemented the four confirmed contribution areas. **Owner-approved:** project description below. No tests were run for this documentation update; the supplied audit report states no tests or results were inspected. | Owner-confirmed and source-audited portfolio candidate for planning. Report supports repository-level implementation, not authorship of individual files or all code. Deployment, production use, metrics, and further contribution areas remain unverified. |
 | QKD vs PQC | Not located | **D:** no matching repository or project artifact found in accessible locations searched. | **D:** no report, source, experiment or research artifact found. | Unavailable for audit; cannot tell whether this is a project, comparison study, or planned topic. |
 
 ## Detailed audit
 
 ### SmartRail DSVN system
+
+The owner has confirmed that their involvement was survey/research only and explicitly rejected SmartRail as a portfolio project. Keep it excluded from the portfolio Projects section. The implementation observations below remain as repository audit findings and do not imply owner authorship.
 
 - **Purpose — B/A:** `DSVN/README.md` describes a railway operations workspace for receiving train telemetry, storing/querying it, presenting an OCC client, and observing service/dataflow health. The README and `DSVN/docs/blueprint-v2.md` distinguish implemented paths from mock/partial/planned functions. The operational use context is documented as intent; real operator deployment was not verified.
 - **Status — A/B:** current source and configuration exist across the workspace and its nested Git repositories. `blueprint-v2.md` calls the services first working versions and explicitly says that this does not establish production acceptance or full workflow completion. No runtime test or deployment was performed for this audit.
@@ -69,6 +71,10 @@ The `DSVN` checkout and its nested service repositories are local and readable. 
 - **Privacy/permission:** `main.c` contains a personal identifier. Confirm whether to remove/redact it and whether this project can be shared publicly. Do not include the identifier in portfolio copy by default.
 - **Potential portfolio outline:** UEFI goal and scope; filesystem/boot-entry flow; EFI APIs and build steps; verified emulator/hardware test; edge cases; owner's contribution. No claim about boot compatibility until tested.
 
+### LAN_Media Git-history context
+
+The supplied `/home/trananhduc_20233337/Downloads/LAN_Media_Source_Code_Audit.md` reports that inspected commits use two email spellings under the same displayed name and include changes touching backend entry, WebSocket, and migration files. This metadata is supporting context only; it does not prove personal authorship, contribution extent, or authorship of any individual file.
+
 ### Linux Kernel Build
 
 - **Purpose — B:** a local tutorial named `Tutorial 2 - Linux_Kernel_Compilation.pdf` describes configuring and compiling a kernel. The directory `/home/trananhduc_20233337/kernelbuild/linux-7.2.5/` contains a Linux source tree, `.config`, and generated `vmlinux` ELF/build files.
@@ -76,9 +82,44 @@ The `DSVN` checkout and its nested service repositories are local and readable. 
 - **Potential portfolio value:** can demonstrate a reproducible kernel configuration/build lab if the owner supplies the exact config choices, commands, build environment and verified boot/test evidence. By itself, a kernel source tree and generated output do not show a distinctive engineering contribution.
 - **Questions:** did the owner configure/build this tree, what was changed from a default configuration, what hardware/emulator was targeted, did it boot, and may the config/artifacts be shared?
 
-### LAN_Media and QKD vs PQC
+### LAN_Media
 
-No matching source repository, document or artifact was found in the accessible workspace locations searched. They are **D — not found/unavailable**, not evidence that the projects do not exist. Their purpose, status, stack and implementation cannot be audited until the owner supplies an accessible path or document.
+- **Owner-confirmed contribution:** the owner explicitly confirms personally writing code and implementing contributions in backend development using Node.js, TypeScript and Express; WebSocket implementation; MySQL design, queries or integration; and system architecture and frontend-backend integration. The owner confirms no additional contribution areas. This is an owner statement and does not establish authorship of every line or module.
+- **Repository/source audit status:** the owner states the LAN_Media repository is on their Windows machine. The supplied `/home/trananhduc_20233337/Downloads/LAN_Media_Source_Code_Audit.md` was inspected for this update. It reports an Express/TypeScript backend structured into routes, controllers, services, and repositories; WebSocket chat, presence, and WebRTC signaling; MySQL configuration, migrations, schema, and parameterized repositories; and React HTTP/WebSocket/file-transfer integration. Exact paths and functions are summarized in the skills evidence matrix. This is report-level evidence; the underlying Windows repository was not independently re-opened from this Ubuntu workspace. The earlier local search's “not located” status applies only to the Ubuntu workspace and is superseded for project-existence planning.
+- **Quality and limitations from the report:** tests exist, but the audit did not run them or inspect reliable results; no passing test/build/typecheck result is established. Multi-step writes inspected by the report did not use an explicit transaction API. Calls use in-memory state; CI workflows were not found; no deployment, production use, scale, or measured outcomes were established.
+#### Owner-approved project description (verbatim)
+
+```markdown
+# LAN_Media
+**LAN-based Multimedia Communication Platform**
+
+**Role:** Backend & System Integration Developer
+
+**Technologies:** Node.js, TypeScript, Express, React, WebSocket, MySQL
+
+Developed and integrated backend and real-time communication components for a LAN-priority multimedia communication platform.
+
+### Key Contributions
+
+- **Backend Development:** Implemented backend components using Node.js, TypeScript, and Express, following a layered architecture with routes, controllers, services, and repositories.
+- **Real-time Communication:** Developed WebSocket-based communication features supporting chat messaging, online presence, and WebRTC call signaling.
+- **Database Engineering:** Worked on MySQL schema design, database migrations, connection pooling, and parameterized repository queries.
+- **System Integration:** Integrated React frontend clients with backend HTTP APIs and WebSocket services, connecting application workflows with MySQL and local file storage.
+
+### Technical Highlights
+
+- Cookie-based session authentication for HTTP and WebSocket connections.
+- Real-time chat and presence event handling.
+- WebRTC signaling through WebSocket.
+- MySQL-backed user, session, conversation, and message data.
+- HTTP-based file upload and download with local server-side storage.
+```
+
+- **Evidence boundary:** the approved description records the owner's approved claims; it is not itself source evidence. Do not claim all repository code was personally authored. Runtime/test outcomes, deployment, cloud use, production experience, performance, scale, user counts, and measured results have not been established.
+
+### QKD vs PQC
+
+No matching source repository, document or artifact was found in the accessible workspace locations searched. It remains **D — not found/unavailable**, not evidence that the project does not exist. Its purpose, status, stack and implementation cannot be audited until project material is available.
 
 ## Other candidate sources
 
