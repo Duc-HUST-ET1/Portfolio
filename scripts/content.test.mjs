@@ -32,8 +32,7 @@ const emptyContent = {
   research: [], education: [], experience: [], socialLinks: [],
 };
 
-test('empty registry and selectors are safe; home remains available', () => {
-  assert.deepEqual(registry.portfolioContent, emptyContent);
+test('empty content and selectors are safe; home remains available', () => {
   assert.equal(Object.hasOwn(registry, 'templateContent'), false);
   assert.deepEqual(projects.selectPublishedProjects([]), []);
   assert.deepEqual(projects.selectFeaturedProjects([]), []);
@@ -43,6 +42,38 @@ test('empty registry and selectors are safe; home remains available', () => {
     home: true, about: false, skills: false, projects: false, research: false, experience: false, contact: false,
   });
   assert.deepEqual(validation.validatePortfolioContent(emptyContent), []);
+});
+
+test('LAN_Media is a published regular project with approved content and a safe repository link', () => {
+  const { projects: projectRecords, projectCategories } = registry.portfolioContent;
+  const project = projectRecords.find(({ id }) => id === 'lan-media');
+  assert.ok(project);
+  assert.equal(project.title, 'LAN_Media');
+  assert.equal(project.slug, 'lan-media');
+  assert.equal(project.visibility, 'published');
+  assert.equal(project.featured, false);
+  assert.equal(project.categoryId, 'software-engineering-backend-development');
+  assert.equal(project.role, 'Backend & System Integration Developer');
+  assert.equal(project.shortDescription, 'Developed and integrated backend and real-time communication components for a LAN-priority multimedia communication platform.');
+  assert.deepEqual(project.technologies, ['Node.js', 'TypeScript', 'Express', 'React', 'WebSocket', 'MySQL']);
+  assert.equal(projectCategories.find(({ id }) => id === project.categoryId)?.title, 'Software Engineering / Backend Development');
+  assert.equal(projects.selectPublishedProjects(projectRecords).some(({ id }) => id === project.id), true);
+  assert.equal(projects.selectFeaturedProjects(projectRecords).some(({ id }) => id === project.id), false);
+
+  const selected = availability.selectContentAvailability(registry.portfolioContent);
+  const markup = renderToStaticMarkup(ReactElement(homepage.HomePage({ content: registry.portfolioContent, availability: selected })));
+  assert.match(markup, /LAN_Media/);
+  assert.match(markup, /Role: Backend &amp; System Integration Developer/);
+  assert.match(markup, /Developed and integrated backend and real-time communication components/);
+  assert.match(markup, /Backend Development: Implemented backend components using Node\.js, TypeScript, and Express/);
+  assert.match(markup, /Cookie-based session authentication for HTTP and WebSocket connections/);
+  for (const technology of project.technologies) assert.match(markup, new RegExp(technology));
+  assert.match(markup, /href="https:\/\/github\.com\/Duc-HUST-ET1\/LAN_Media"/);
+  assert.match(markup, /rel="noopener noreferrer"/);
+  assert.match(markup, /<article class="project-card">/);
+  assert.doesNotMatch(markup, /project-card-featured|class="project-kicker"/);
+  assert.doesNotMatch(markup, /project-cover/);
+  assert.deepEqual(validation.validatePortfolioContent(registry.portfolioContent), []);
 });
 
 test('published project selectors filter drafts and support sorting and facets', () => {
