@@ -75,6 +75,7 @@
 .skills-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem 2rem; }
 .skill-group { min-width: 0; padding-top: .9rem; border-top: 2px solid var(--color-primary); }
 .skill-group h3, .project-card h3, .research-card h3 { margin: 0; color: var(--color-primary); font-size: 1.1rem; font-weight: 680; line-height: 1.4; overflow-wrap: anywhere; }
+.project-subtitle { margin: .25rem 0 0; color: var(--color-text-muted); font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
 .skill-group-description { color: var(--color-text-muted); line-height: 1.65; }
 .skill-group ul, .project-links, .timeline-entry ul { margin: .8rem 0 0; padding-left: 1.2rem; color: var(--color-text-muted); line-height: 1.75; }
 .skill-item { padding-block: .65rem; border-top: 1px solid var(--color-border); color: var(--color-text); }
@@ -86,6 +87,9 @@
 .project-cover { display: block; width: 100%; height: auto; max-height: 22rem; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-surface-muted); }
 .project-kicker { margin: 0 0 .55rem; font-size: .65rem; }
 .project-description, .research-card > p, .timeline-entry > p { color: var(--color-text-muted); line-height: 1.75; overflow-wrap: anywhere; }
+.project-detail-group { margin-top: .9rem; }
+.project-detail-group h4 { margin: 0; color: var(--color-text); font-size: .9rem; font-weight: 680; line-height: 1.45; }
+.project-detail-list { display: grid; gap: .3rem; margin: .35rem 0 0; padding-left: 1.15rem; color: var(--color-text-muted); font-size: .88rem; line-height: 1.55; overflow-wrap: anywhere; }
 .content-tags, .contact-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .content-tags li { max-width: 100%; padding: .3rem .55rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-muted); font-size: .74rem; overflow-wrap: anywhere; }
 .project-links { padding-left: 1.1rem; }

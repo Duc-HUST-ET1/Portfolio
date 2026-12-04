@@ -34,7 +34,7 @@ const profileExample: Profile = {};
 
 **Purpose:** verified project records used by the Projects section and cross-references.
 
-**Required fields:** `id`, `slug`, `title`, `shortDescription`, `visibility`. **Optional:** `longDescription`, `categoryId`, `technologies`, `tags`, `coverImage`, `gallery`, `links`, `featured`, `featuredOrder`, `startDate`, `endDate`, `status`, `teamContext`, `role`, `relatedResearchIds`, `relatedProjectIds`.
+**Required fields:** `id`, `slug`, `title`, `shortDescription`, `visibility`. **Optional:** `subtitle`, `longDescription`, `contributions`, `technicalHighlights`, `categoryId`, `technologies`, `tags`, `coverImage`, `gallery`, `links`, `featured`, `featuredOrder`, `startDate`, `endDate`, `status`, `teamContext`, `role`, `relatedResearchIds`, `relatedProjectIds`.
 
 - Slugs use lowercase letters/numbers separated by single hyphens and must be unique.
 - A published project must have a non-empty title and short description. Drafts may be incomplete, but IDs, slugs, references, URLs and any supplied fields are still validated.
@@ -42,6 +42,7 @@ const profileExample: Profile = {};
 - `featured: true` places a published project in the featured group; `featuredOrder` is optional and its absence does not make the project non-featured. When present, `featuredOrder` must be a non-negative integer, is valid only with `featured: true`, and must be unique among featured projects that provide an order. Featured projects sort by ascending `featuredOrder`; projects without one come after projects with an order. ID ascending breaks equal-order ties and orders projects whose `featuredOrder` is absent. Validation rejects duplicate defined orders, so equal defined orders are only a defensive selector tie case. Non-featured projects retain content-module order.
 - Dates use real `YYYY-MM-DD` dates; if both are set, start must not be later than end. `status`: `planned`, `in-progress`, `completed`, `archived`.
 - `links` use `ExternalLink`; only absolute HTTP(S) URLs are accepted. Images use `ImageAsset`.
+- `contributions` is an optional list of `{ label, description }` items; each supplied item needs both values. `technicalHighlights` is an optional list of non-empty strings. These fields render as separate labeled contributions and a compact list.
 - Technologies and tags are plain string arrays, not ratings. Omit empty items. The homepage does not add filters from them.
 
 ```ts

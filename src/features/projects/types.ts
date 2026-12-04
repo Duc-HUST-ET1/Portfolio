@@ -2,13 +2,21 @@ import type { ExternalLink, ImageAsset, Visibility } from '../shared/types';
 
 export type ProjectStatus = 'planned' | 'in-progress' | 'completed' | 'archived';
 
+export type ProjectContribution = {
+  label: string;
+  description: string;
+};
+
 export type Project = {
   id: string;
   slug: string;
   title: string;
+  subtitle?: string;
   shortDescription: string;
   visibility: Visibility;
   longDescription?: string;
+  contributions?: readonly ProjectContribution[];
+  technicalHighlights?: readonly string[];
   categoryId?: string;
   technologies?: readonly string[];
   tags?: readonly string[];

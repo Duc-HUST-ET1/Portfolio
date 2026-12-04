@@ -49,12 +49,21 @@ test('LAN_Media is a published regular project with approved content and a safe 
   const project = projectRecords.find(({ id }) => id === 'lan-media');
   assert.ok(project);
   assert.equal(project.title, 'LAN_Media');
+  assert.equal(project.subtitle, 'LAN-based Multimedia Communication Platform');
   assert.equal(project.slug, 'lan-media');
   assert.equal(project.visibility, 'published');
   assert.equal(project.featured, false);
   assert.equal(project.categoryId, 'software-engineering-backend-development');
   assert.equal(project.role, 'Backend & System Integration Developer');
   assert.equal(project.shortDescription, 'Developed and integrated backend and real-time communication components for a LAN-priority multimedia communication platform.');
+  assert.deepEqual(project.contributions.map(({ label }) => label), ['Backend Development', 'Real-time Communication', 'Database Engineering', 'System Integration']);
+  assert.deepEqual(project.technicalHighlights, [
+    'Cookie-based session authentication for HTTP and WebSocket connections',
+    'Real-time chat and presence event handling',
+    'WebRTC signaling through WebSocket',
+    'MySQL-backed user, session, conversation, and message data',
+    'HTTP-based file upload and download with local server-side storage',
+  ]);
   assert.deepEqual(project.technologies, ['Node.js', 'TypeScript', 'Express', 'React', 'WebSocket', 'MySQL']);
   assert.equal(projectCategories.find(({ id }) => id === project.categoryId)?.title, 'Software Engineering / Backend Development');
   assert.equal(projects.selectPublishedProjects(projectRecords).some(({ id }) => id === project.id), true);
@@ -63,9 +72,13 @@ test('LAN_Media is a published regular project with approved content and a safe 
   const selected = availability.selectContentAvailability(registry.portfolioContent);
   const markup = renderToStaticMarkup(ReactElement(homepage.HomePage({ content: registry.portfolioContent, availability: selected })));
   assert.match(markup, /LAN_Media/);
+  assert.match(markup, /LAN-based Multimedia Communication Platform/);
   assert.match(markup, /Role: Backend &amp; System Integration Developer/);
   assert.match(markup, /Developed and integrated backend and real-time communication components/);
-  assert.match(markup, /Backend Development: Implemented backend components using Node\.js, TypeScript, and Express/);
+  assert.match(markup, /<strong>Backend Development:<\/strong> Implemented backend components using Node\.js, TypeScript, and Express/);
+  for (const { label } of project.contributions) assert.match(markup, new RegExp(`<strong>${label}:<\\/strong>`));
+  assert.match(markup, /Technical Highlights/);
+  assert.match(markup, /<li>Cookie-based session authentication for HTTP and WebSocket connections<\/li>/);
   assert.match(markup, /Cookie-based session authentication for HTTP and WebSocket connections/);
   for (const technology of project.technologies) assert.match(markup, new RegExp(technology));
   assert.match(markup, /href="https:\/\/github\.com\/Duc-HUST-ET1\/LAN_Media"/);

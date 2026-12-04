@@ -144,9 +144,17 @@ export function validatePortfolioContent(content: PortfolioContent): IntegrityIs
     if (project.visibility === 'published' && (!project.title.trim() || !project.shortDescription.trim())) {
       issue('incomplete-published-record', path, 'Published projects need a title and short description.');
     }
-    checkOptionalText(project, ['longDescription', 'teamContext', 'role'], path);
+    checkOptionalText(project, ['subtitle', 'longDescription', 'teamContext', 'role'], path);
     checkStringList(project.technologies, `${path}.technologies`);
     checkStringList(project.tags, `${path}.tags`);
+    checkStringList(project.technicalHighlights, `${path}.technicalHighlights`);
+    project.contributions?.forEach((contribution, contributionIndex) => {
+      const contributionPath = `${path}.contributions[${contributionIndex}]`;
+      checkOptionalText(contribution, ['label', 'description'], contributionPath);
+      if (!contribution.label?.trim() || !contribution.description?.trim()) {
+        issue('incomplete-project-contribution', contributionPath, 'Project contributions need a non-empty label and description.');
+      }
+    });
     if (project.categoryId && !projectCategoryIds.has(project.categoryId)) issue('missing-project-category', `${path}.categoryId`, `Unknown project category: ${project.categoryId}.`);
     if (project.featuredOrder !== undefined && (!Number.isInteger(project.featuredOrder) || project.featuredOrder < 0)) issue('invalid-featured-order', `${path}.featuredOrder`, 'Featured order must be a non-negative integer.');
     if (project.featuredOrder !== undefined && !project.featured) issue('order-without-featured', `${path}.featuredOrder`, 'Featured order is only valid for featured projects.');

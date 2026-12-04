@@ -58,7 +58,10 @@ Profile is a single object, not a visibility-gated collection. All fields are op
 | `title` | `string` | Required | Published projects need non-empty title. |
 | `shortDescription` | `string` | Required | Published projects need non-empty summary. |
 | `visibility` | `Visibility` | Required | Draft or published. |
+| `subtitle` | `string` | Optional | Short verified descriptor displayed beneath the project title; if present, cannot be blank. |
 | `longDescription` | `string` | Optional | Longer verified narrative; if present, cannot be blank. |
+| `contributions` | `readonly ProjectContribution[]` | Optional | Labeled contribution items; every item requires a non-empty label and description. |
+| `technicalHighlights` | `readonly string[]` | Optional | Compact technical detail list; empty items are invalid. |
 | `categoryId` | `string` | Optional | References `ProjectCategory.id`; validator checks existence. |
 | `technologies` | `readonly string[]` | Optional | Factual technology names; empty items are invalid. |
 | `tags` | `readonly string[]` | Optional | Factual descriptive tags; empty items are invalid. |
