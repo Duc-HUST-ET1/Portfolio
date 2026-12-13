@@ -20,8 +20,8 @@ export function SkillGroup({ group }: { group: SkillGroupData }) {
 
 export function SkillsSection({ groups }: SkillsSectionProps) {
   return (
-    <section className="content-section" id="skills" aria-labelledby="skills-title">
-      <SectionHeading id="skills-title" index="02" label="Capabilities" title="Skills" />
+    <section className="content-section" id="skills" tabIndex={-1} aria-labelledby="skills-title">
+      <SectionHeading id="skills-title" index="03" label="Capabilities" title="The building blocks." summary="Tools and technologies, with context from the work." />
       <div className="skills-groups">{groups.map((group) => <SkillGroup key={group.category?.id ?? 'uncategorized'} group={group} />)}</div>
     </section>
   );

@@ -32,10 +32,10 @@ export function HomePage({ content, availability }: HomePageProps) {
   if (ungrouped.length) skillGroups.push({ skills: ungrouped });
 
   return <>
-    <HeroSection profile={content.profile} />
+    <HeroSection profile={content.profile} hasProjects={availability.projects} hasContact={availability.contact} />
+    {availability.projects && <ProjectsSection projects={orderedProjects} />}
     {availability.about && <AboutSection profile={content.profile} />}
     {availability.skills && <SkillsSection groups={skillGroups} />}
-    {availability.projects && <ProjectsSection projects={orderedProjects} />}
     {availability.research && <ResearchSection items={selectPublishedResearch(content.research)} projects={projects} />}
     {availability.experience && <ExperienceSection experience={selectPublishedExperience(content.experience)} education={selectPublishedEducation(content.education)} />}
     {availability.contact && <ContactSection links={selectAvailableSocialLinks(content.socialLinks)} />}

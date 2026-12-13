@@ -1,106 +1,66 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { ThemeControl } from '../ui/ThemeControl';
+import { Icon } from '../ui/Icon';
 import type { NavigationItem } from './navigation';
 
-type SiteHeaderProps = {
-  navigationItems: readonly NavigationItem[];
-};
+type SiteHeaderProps = { navigationItems: readonly NavigationItem[] };
 
 export function SiteHeader({ navigationItems }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState(() => window.location.hash);
+  const [activeHash, setActiveHash] = useState(() => window.location.hash || '#home');
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const syncHash = () => setActiveHash(window.location.hash);
+    const syncHash = () => setActiveHash(window.location.hash || '#home');
     window.addEventListener('hashchange', syncHash);
-    return () => window.removeEventListener('hashchange', syncHash);
-  }, []);
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActiveHash(`#${visible[0].target.id}`);
+    }, { rootMargin: '-15% 0px -55% 0px' });
+    navigationItems.forEach(({ id }) => { const section = document.getElementById(id); if (section) observer.observe(section); });
+    return () => { window.removeEventListener('hashchange', syncHash); observer.disconnect(); };
+  }, [navigationItems]);
 
   useEffect(() => {
     if (!menuOpen) return;
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
-        setMenuOpen(false);
-      }
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMenuOpen(false);
     };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
-      }
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setMenuOpen(false); menuButtonRef.current?.focus(); }
     };
-    const desktopQuery = window.matchMedia('(min-width: 981px)');
-    const handleBreakpointChange = (event: MediaQueryListEvent) => {
-      if (event.matches) setMenuOpen(false);
+    const query = window.matchMedia('(min-width: 981px)');
+    const resize = (event: MediaQueryListEvent) => { if (event.matches) setMenuOpen(false); };
+    const focusOutside = (event: FocusEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMenuOpen(false);
     };
-
-    document.addEventListener('pointerdown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    desktopQuery.addEventListener('change', handleBreakpointChange);
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    document.addEventListener('focusin', focusOutside);
+    query.addEventListener('change', resize);
     return () => {
-      document.removeEventListener('pointerdown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-      desktopQuery.removeEventListener('change', handleBreakpointChange);
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('focusin', focusOutside);
+      query.removeEventListener('change', resize);
     };
   }, [menuOpen]);
 
   const handleNavigation = (event: MouseEvent<HTMLAnchorElement>) => {
-    const targetId = event.currentTarget.hash.slice(1);
+    const target = document.getElementById(event.currentTarget.hash.slice(1));
     setActiveHash(event.currentTarget.hash);
-
-    if (!menuOpen) return;
-    document.getElementById(targetId)?.focus({ preventScroll: true });
     setMenuOpen(false);
+    target?.focus({ preventScroll: true });
   };
 
-  return (
-    <header className="site-header" ref={headerRef}>
-      <div className="site-container site-header-inner">
-        <a className="site-brand" href="#home" onClick={handleNavigation}>Systems / Portfolio</a>
-
-        <button
-          ref={menuButtonRef}
-          className="menu-button"
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="primary-navigation"
-          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span className="menu-icon" data-open={menuOpen} aria-hidden="true" />
-        </button>
-
-        <nav
-          className="site-navigation"
-          id="primary-navigation"
-          aria-label="Primary navigation"
-          data-open={menuOpen}
-        >
-          <ul>
-            {navigationItems.map(({ id, label }) => {
-              const href = `#${id}`;
-              const active = activeHash === href;
-              return (
-                <li key={id}>
-                  <a
-                    className="site-navigation-link"
-                    href={href}
-                    aria-current={active ? 'location' : undefined}
-                    onClick={handleNavigation}
-                  >
-                    {label}
-                    {active && <span className="visually-hidden"> (current section)</span>}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-        <ThemeControl />
-      </div>
-    </header>
-  );
+  return <header className="site-header" ref={headerRef}>
+    <div className="site-container site-header-inner">
+      <a className="site-brand" href="#home" onClick={handleNavigation} aria-label="Systems portfolio — back to introduction"><span className="brand-mark"><Icon name="layers" /></span><span>Systems<span className="brand-descriptor"> / portfolio</span></span></a>
+      <nav className="site-navigation" id="primary-navigation" aria-label="Primary navigation" data-open={menuOpen}>
+        <ul>{navigationItems.map(({ id, label }) => <li key={id}><a className="site-navigation-link" href={`#${id}`} aria-current={activeHash === `#${id}` ? 'location' : undefined} onClick={handleNavigation}>{label}</a></li>)}</ul>
+      </nav>
+      <div className="header-controls"><ThemeControl /><span className="header-divider" aria-hidden="true" /><button ref={menuButtonRef} className="menu-button icon-button" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(open => !open)}><span className="menu-icon" data-open={menuOpen} aria-hidden="true" /></button><a className="header-work-link" href="#projects" onClick={handleNavigation} hidden={!navigationItems.some(item => item.id === 'projects')}>Explore work <Icon name="arrow-up-right" /></a></div>
+    </div>
+  </header>;
 }

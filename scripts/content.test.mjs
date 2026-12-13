@@ -73,7 +73,7 @@ test('LAN_Media is a published regular project with approved content and a safe 
   const markup = renderToStaticMarkup(ReactElement(homepage.HomePage({ content: registry.portfolioContent, availability: selected })));
   assert.match(markup, /LAN_Media/);
   assert.match(markup, /LAN-based Multimedia Communication Platform/);
-  assert.match(markup, /Role: Backend &amp; System Integration Developer/);
+  assert.match(markup, /Role:<\/span> Backend &amp; System Integration Developer/);
   assert.match(markup, /Developed and integrated backend and real-time communication components/);
   assert.match(markup, /<strong>Backend Development:<\/strong> Implemented backend components using Node\.js, TypeScript, and Express/);
   for (const { label } of project.contributions) assert.match(markup, new RegExp(`<strong>${label}:<\\/strong>`));
@@ -84,7 +84,7 @@ test('LAN_Media is a published regular project with approved content and a safe 
   assert.match(markup, /href="https:\/\/github\.com\/Duc-HUST-ET1\/LAN_Media"/);
   assert.match(markup, /rel="noopener noreferrer"/);
   assert.match(markup, /<article class="project-card">/);
-  assert.doesNotMatch(markup, /project-card-featured|class="project-kicker"/);
+  assert.doesNotMatch(markup, /project-card-featured|Featured project/);
   assert.doesNotMatch(markup, /project-cover/);
   assert.deepEqual(validation.validatePortfolioContent(registry.portfolioContent), []);
 });
@@ -130,7 +130,8 @@ test('homepage renders only Home with an empty registry and keeps navigation tar
   const markup = renderToStaticMarkup(ReactElement(homepage.HomePage({ content: emptyContent, availability: selected })));
   const nav = navigation.getAvailableNavigationItems(selected);
   assert.match(markup, /id="home"/);
-  assert.match(markup, />Portfolio</);
+  assert.match(markup, /Systems thinking\./);
+  assert.doesNotMatch(markup, /href="#projects"|href="#contact"/);
   assert.doesNotMatch(markup, /id="(about|skills|projects|research|experience|contact)"/);
   for (const item of nav) assert.match(markup, new RegExp(`id="${item.id}"`));
   assert.deepEqual(nav.map(({ id }) => id), ['home']);
@@ -199,7 +200,7 @@ test('homepage renders multiple published records, hides drafts, and omits inval
   assert.doesNotMatch(markup, /href="javascript:/);
 });
 
-test('many project records render from data without fixed-count assumptions', () => {
+test('large project collections keep all records searchable and render a bounded first page', () => {
   const records = Array.from({ length: 40 }, (_, index) => ({
     id: `project-${index}`,
     slug: `project-${index}`,
@@ -210,7 +211,10 @@ test('many project records render from data without fixed-count assumptions', ()
   const content = { ...emptyContent, projects: records };
   const selected = availability.selectContentAvailability(content);
   const markup = renderToStaticMarkup(ReactElement(homepage.HomePage({ content, availability: selected })));
-  assert.equal((markup.match(/<article class="project-card/g) ?? []).length, records.length);
+  assert.equal((markup.match(/<article class="project-card/g) ?? []).length, 6);
+  assert.match(markup, /40 projects in focus/);
+  assert.match(markup, /Page 1 of 7/);
+  assert.match(markup, /Search projects by name or technology/);
 });
 
 test('validator catches malformed visibility, published records, link metadata, and image paths', () => {

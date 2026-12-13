@@ -6,8 +6,8 @@ import { SectionHeading } from './SectionHeading';
 export function ResearchSection({ items, projects }: { items: readonly ResearchItem[]; projects: readonly Project[] }) {
   const projectNames = new Map(projects.map((project) => [project.id, project.title]));
   return (
-    <section className="content-section" id="research" aria-labelledby="research-title">
-      <SectionHeading id="research-title" index="04" label="Research" title="Research" />
+    <section className="content-section" id="research" tabIndex={-1} aria-labelledby="research-title">
+      <SectionHeading id="research-title" index="04" label="Research" title="A closer look." summary="Questions, explorations, and technical notes." />
       <div className="research-grid">{items.map((item) => {
         const links = item.links?.filter((link) => link.label.trim() && isSafeExternalHref(link.href)) ?? [];
         const topics = item.topics?.filter((topic) => topic.trim()) ?? [];
