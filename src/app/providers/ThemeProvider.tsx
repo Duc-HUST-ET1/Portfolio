@@ -37,7 +37,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = resolvedTheme;
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = resolvedTheme === 'dark' ? '#151A19' : '#F5F5F0';
+    if (themeColor) themeColor.content = resolvedTheme === 'dark' ? '#141a17' : '#f6f7f5';
   }, [resolvedTheme]);
 
   const setPreference = (next: ThemePreference) => {

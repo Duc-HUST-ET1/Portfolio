@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F5F5F0" />
-    <meta name="description" content="Portfolio design system showcase." />
-    <title>Design System — Portfolio</title>
+    <meta name="theme-color" content="#f6f7f5" />
+    <meta name="description" content="An engineering portfolio exploring networks, systems, and software. Explore selected projects and the thinking behind them." />
+    <title>Systems — Engineering Portfolio</title>
     <script>
       (() => {
         const key = 'portfolio-theme-preference';
@@ -19,7 +19,7 @@
         const theme = preference === 'system' ? systemTheme : preference;
         document.documentElement.dataset.theme = theme;
         const themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.content = theme === 'dark' ? '#151A19' : '#F5F5F0';
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141a17' : '#f6f7f5';
       })();
     </script>
   </head>
