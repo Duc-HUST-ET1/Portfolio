@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty",
     "test:content": "node --test scripts/content.test.mjs",
+    "test:ui": "node scripts/ui-check.mjs",
     "validate:content": "node scripts/validate-content.mjs"
   },
   "dependencies": {

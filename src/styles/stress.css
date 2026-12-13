@@ -1,0 +1,8 @@
+.stress-preview { padding-bottom: 6rem; }
+.stress-controls { position: fixed; z-index: 30; inset-block-end: max(1rem, env(safe-area-inset-bottom)); inset-inline: .5rem; margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px; width: max-content; max-width: calc(100vw - 1rem); margin-block: 0; padding: 5px; border: 1px solid #737373; border-radius: 16px; background: #e5e5e5; color: #262626; box-shadow: 0 4px 20px #0002; font: 500 12px/1.4 system-ui, sans-serif; }
+.stress-label { padding-inline: 6px; font-size: 10px; letter-spacing: .06em; }
+.stress-controls label { position: relative; display: flex; min-height: 44px; cursor: pointer; }
+.stress-controls label span { display: flex; align-items: center; padding: 6px 10px; border-radius: 10px; }
+.stress-controls input { position: absolute; opacity: 0; width: 100%; height: 100%; margin-block: 0; }
+.stress-controls input:checked + span { background: #fff; box-shadow: 0 1px 3px #0002; }
+.stress-controls input:focus-visible + span { outline: 3px solid #1552a2; outline-offset: -2px; }
