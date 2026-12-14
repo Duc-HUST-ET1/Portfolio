@@ -43,7 +43,7 @@ class Browser {
   async go(path = '/') {
     await this.evaluate('document.documentElement.dataset.navigationStale = "true"');
     await this.send('Page.navigate', {url: (process.env.SITE_URL || 'http://127.0.0.1:5173') + path});
-    await this.wait('document.documentElement.dataset.navigationStale !== "true" && document.readyState === "complete" && !!document.querySelector("h1")');
+    await this.wait('!!document.documentElement && document.documentElement.dataset.navigationStale !== "true" && document.readyState === "complete" && !!document.querySelector("h1")');
   }
   async size(width, height = 1000) {
     await this.send('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: width < 600});
@@ -189,6 +189,65 @@ try {
   await browser.shot(join(artifacts, 'demo-dark-desktop.png'), true);
   await theme('light');
   await browser.shot(join(artifacts, 'demo-light-desktop.png'), true);
+
+  await browser.evaluate('localStorage.removeItem("portfolio-motion-preference")');
+  await load('demo', 1440);
+  await browser.send('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  await browser.wait('document.documentElement.dataset.motion === "running" && !!document.querySelector(".motion-control")');
+  await browser.evaluate('window.scrollTo({top:0,behavior:"instant"})');
+  await browser.wait('document.querySelector(".systems-concept")?.dataset.inView === "true" && getComputedStyle(document.querySelector(".systems-concept .signal-packet")).animationPlayState === "running"');
+  check(await browser.evaluate('document.querySelector(".motion-control").getAttribute("aria-pressed") === "true" && !document.querySelector(".motion-control").disabled'), 'Animated effects are enabled by default with an accessible control');
+  check(await browser.evaluate('getComputedStyle(document.querySelector(".systems-concept .signal-packet")).animationName !== "none"'), 'Visible hero packets animate when effects are enabled');
+
+  const progressStart = await browser.evaluate('new DOMMatrixReadOnly(getComputedStyle(document.querySelector(".reading-progress-fill")).transform).a');
+  await browser.evaluate('window.scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"})');
+  await browser.wait('document.querySelector(".systems-concept")?.dataset.inView !== "true" && getComputedStyle(document.querySelector(".systems-concept .signal-packet")).animationPlayState === "paused"');
+  check(await browser.evaluate('document.documentElement.dataset.motion === "running"'), 'Offscreen hero packets pause while animated effects remain enabled');
+  await browser.wait('new DOMMatrixReadOnly(getComputedStyle(document.querySelector(".reading-progress-fill")).transform).a > .99');
+  const progressEnd = await browser.evaluate('new DOMMatrixReadOnly(getComputedStyle(document.querySelector(".reading-progress-fill")).transform).a');
+  check(progressStart >= 0 && progressStart < .01 && progressEnd > progressStart && progressEnd <= 1, 'Reading progress follows scrolling from the start to the end of the page');
+
+  await browser.evaluate('document.querySelector(".project-card-body").scrollIntoView({block:"center",behavior:"instant"})');
+  await browser.wait(`(() => {
+    const animation = document.getAnimations().find(animation => animation.id === 'portfolio-reveal' && animation.playState === 'running' && animation.effect?.target?.matches('.project-card-body'));
+    if (!animation) return false;
+    window.portfolioRevealToCancel = animation;
+    return true;
+  })()`);
+  await browser.evaluate('document.querySelector(".motion-control").click()');
+  await browser.wait('document.documentElement.dataset.motion === "paused" && window.portfolioRevealToCancel.playState === "idle"');
+  check(await browser.evaluate('!document.getAnimations().some(animation => animation.id === "portfolio-reveal" && animation.playState === "running") && getComputedStyle(document.querySelector(".project-card-body")).opacity === "1"'), 'Pausing cancels an active project reveal and leaves its content visible');
+  await browser.evaluate('delete window.portfolioRevealToCancel; document.querySelector(".motion-control").click()');
+  await browser.wait('document.documentElement.dataset.motion === "running"');
+
+  await browser.evaluate('window.scrollTo({top:0,behavior:"instant"})');
+  await browser.wait('document.querySelector(".systems-concept")?.dataset.inView === "true"');
+  await browser.evaluate('document.querySelector(".motion-control").click()');
+  await browser.wait('document.documentElement.dataset.motion === "paused"');
+  check(await browser.evaluate('document.querySelector(".motion-control").getAttribute("aria-pressed") === "false" && getComputedStyle(document.querySelector(".systems-concept .signal-packet")).animationPlayState === "paused" && localStorage.getItem("portfolio-motion-preference") === "paused"'), 'The effects control pauses visible packets and saves the choice');
+  check(await browser.evaluate('!document.getAnimations().some(animation => animation.id === "portfolio-reveal" && animation.playState === "running")'), 'Pausing effects leaves no reveal animations running');
+  await browser.go('/');
+  await browser.wait('document.documentElement.dataset.motion === "paused" && !!document.querySelector(".motion-control")');
+  check(await browser.evaluate('document.querySelector(".motion-control").getAttribute("aria-pressed") === "false" && localStorage.getItem("portfolio-motion-preference") === "paused"'), 'The paused effects preference survives reload');
+  await browser.evaluate('window.scrollTo({top:0,behavior:"instant"}); document.querySelector(".motion-control").click()');
+  await browser.wait('document.documentElement.dataset.motion === "running" && getComputedStyle(document.querySelector(".systems-concept .signal-packet")).animationPlayState === "running"');
+  check(await browser.evaluate('document.querySelector(".motion-control").getAttribute("aria-pressed") === "true" && localStorage.getItem("portfolio-motion-preference") === null'), 'Enabling effects resumes visible packets and clears the saved pause');
+
+  await browser.send('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await browser.wait('document.documentElement.dataset.motion === "paused" && document.querySelector(".motion-control").disabled');
+  check(await browser.evaluate('document.querySelector(".motion-control").getAttribute("aria-pressed") === "false" && !document.getAnimations().some(animation => animation.id === "portfolio-reveal" && animation.playState === "running")'), 'A live reduced-motion preference disables the effects control and reveal motion');
+  check(await browser.evaluate('getComputedStyle(document.querySelector("h1")).opacity === "1" && getComputedStyle(document.querySelector(".hero-intro")).opacity === "1"'), 'Reduced motion keeps the hero content visible');
+  await browser.send('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  await browser.wait('document.documentElement.dataset.motion === "running" && !document.querySelector(".motion-control").disabled');
+  check(await browser.evaluate('document.querySelector(".motion-control").getAttribute("aria-pressed") === "true" && localStorage.getItem("portfolio-motion-preference") === null'), 'Clearing reduced motion restores the enabled user preference');
+
+  await browser.size(320);
+  await browser.evaluate('document.documentElement.style.fontSize = "200%"; window.scrollTo({top:0,behavior:"instant"})');
+  await pause();
+  await overflow('Motion controls at 320px with 200% text');
+  check(await browser.evaluate('{ const rect = document.querySelector(".motion-control").getBoundingClientRect(); rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= document.documentElement.clientWidth + 1; }'), 'The effects control stays reachable at 320px with 200% text');
+  await browser.shot(join(artifacts, 'demo-motion-controls-320-200-percent.png'));
+  await browser.send('Emulation.setEmulatedMedia', {features:[]});
   check(browser.errors.length === 0, `No uncaught JavaScript errors: ${browser.errors.join(', ')}`);
   console.log(`UI checks passed: ${assertions} assertions. Screenshots: ${artifacts}`);
 } finally {

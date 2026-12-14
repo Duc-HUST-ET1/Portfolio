@@ -1,0 +1,76 @@
+.ambient-backdrop {
+  --ambient-glow-mint: rgb(107 212 171 / 25%);
+  --ambient-glow-cyan: rgb(102 192 220 / 20%);
+  --ambient-glow-horizon: rgb(155 204 185 / 17%);
+  --ambient-grid: rgb(36 86 66 / 15%);
+  --ambient-registration: rgb(47 112 91 / 24%);
+
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background-image:
+    radial-gradient(ellipse 62% 58% at 90% -8%, var(--ambient-glow-mint), transparent 74%),
+    radial-gradient(ellipse 48% 68% at -9% 54%, var(--ambient-glow-cyan), transparent 76%),
+    radial-gradient(ellipse 64% 52% at 94% 106%, var(--ambient-glow-horizon), transparent 76%);
+}
+
+:root[data-theme="dark"] .ambient-backdrop {
+  --ambient-glow-mint: rgb(27 133 112 / 21%);
+  --ambient-glow-cyan: rgb(31 105 159 / 17%);
+  --ambient-glow-horizon: rgb(30 108 100 / 17%);
+  --ambient-grid: rgb(145 206 187 / 13%);
+  --ambient-registration: rgb(139 204 185 / 20%);
+}
+
+.ambient-backdrop::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: radial-gradient(circle, var(--ambient-grid) .7px, transparent .9px);
+  background-position: 12px 12px;
+  background-size: 24px 24px;
+  opacity: .7;
+  -webkit-mask-image: radial-gradient(ellipse 100% 85% at 72% 4%, #000 8%, transparent 77%);
+  mask-image: radial-gradient(ellipse 100% 85% at 72% 4%, #000 8%, transparent 77%);
+}
+
+.ambient-backdrop__registration {
+  position: absolute;
+  display: block;
+  width: clamp(5rem, 8vw, 8rem);
+  height: auto;
+  stroke: var(--ambient-registration);
+  stroke-width: .75;
+}
+
+.ambient-backdrop__registration path,
+.ambient-backdrop__registration circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.ambient-backdrop__registration--north-east {
+  inset-block-start: 8rem;
+  inset-inline-end: clamp(1.5rem, 4vw, 5rem);
+}
+
+.ambient-backdrop__registration--south-west {
+  inset-block-end: 3rem;
+  inset-inline-start: clamp(1.5rem, 4vw, 5rem);
+  opacity: .65;
+}
+
+@media (max-width: 47.99rem) {
+  .ambient-backdrop::before { opacity: .45; }
+  .ambient-backdrop__registration { display: none; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .ambient-backdrop { display: none; }
+}
+
+@media print {
+  .ambient-backdrop { display: none; }
+}

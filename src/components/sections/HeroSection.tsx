@@ -2,6 +2,8 @@ import type { Profile } from '../../features/profile/types';
 import { isSafeExternalHref } from '../../features/shared/links';
 import { ContentImage } from '../ui/ContentImage';
 import { Icon } from '../ui/Icon';
+import { SignalField } from '../ui/SignalField';
+import { MotionControl } from '../ui/MotionControl';
 
 type HeroSectionProps = { profile: Profile; hasProjects?: boolean; hasContact?: boolean };
 
@@ -9,7 +11,7 @@ function SystemsConcept() {
   return <figure className="systems-concept" aria-label="Conceptual model: networks, systems, and software connect to support reliable solutions.">
     <div className="concept-topline"><span className="concept-dot" />Connected by design<span className="concept-version">01 — 03</span></div>
     <div className="concept-art" aria-hidden="true">
-      <div className="concept-orbit orbit-one" /><div className="concept-orbit orbit-two" />
+      <SignalField />
       <div className="concept-orb"><div className="orb-latitude" /><div className="orb-longitude" /><Icon name="layers" /></div>
       <div className="concept-node node-software"><span className="node-icon"><Icon name="code" /></span><div><small>01 / BUILD</small><strong>Software</strong></div><span className="node-light" /></div>
       <div className="concept-node node-systems"><span className="node-icon"><Icon name="server" /></span><div><small>02 / RUN</small><strong>Systems</strong></div><span className="node-light" /></div>
@@ -28,7 +30,7 @@ export function HeroSection({ profile, hasProjects = false, hasContact = false }
   return <section className="home-hero" id="home" tabIndex={-1} aria-labelledby="hero-title">
     <div className="hero-main">
       <div className="home-hero-copy">
-        <p className="eyebrow"><span className="eyebrow-dot" />Engineering portfolio</p>
+        <div className="hero-utilities"><p className="eyebrow"><span className="eyebrow-dot" />Engineering portfolio</p><MotionControl /></div>
         <h1 id="hero-title">{name || headline || <><span>Systems thinking.</span><span className="hero-title-accent">Software with purpose.</span></>}</h1>
         {name && headline && <p className="hero-role">{headline}</p>}
         <p className="hero-intro">{profile.shortIntroduction?.trim() || 'Exploring the space between networks, systems, and software. Selected work, with the thinking behind it.'}</p>

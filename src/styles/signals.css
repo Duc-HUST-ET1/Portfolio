@@ -1,0 +1,94 @@
+.signal-field {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.signal-field path,
+.signal-field circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.signal-grid {
+  stroke: var(--color-diagram-line);
+  stroke-width: .55;
+  opacity: .12;
+}
+
+.signal-routes {
+  stroke: var(--color-diagram-line);
+  stroke-width: .85;
+  stroke-linecap: round;
+  opacity: .62;
+}
+
+.signal-junctions {
+  fill: var(--color-primary);
+  opacity: .7;
+}
+
+.signal-junction-ring {
+  fill: none;
+  stroke: var(--color-diagram-line);
+  stroke-width: .75;
+  opacity: .6;
+}
+
+.signal-orbit-track {
+  fill: none;
+  stroke: var(--color-art-orb-mid);
+  stroke-width: .65;
+  opacity: .28;
+}
+
+.signal-orbit-track-secondary {
+  opacity: .2;
+}
+
+.signal-packet {
+  transform-box: view-box;
+  transform-origin: 240px 200px;
+  opacity: 0;
+}
+
+.signal-packet-halo {
+  fill: var(--color-primary);
+  opacity: .12;
+}
+
+.signal-packet-core {
+  fill: var(--color-primary);
+}
+
+.signal-ticks {
+  stroke: var(--color-diagram-line);
+  stroke-width: .8;
+  stroke-linecap: round;
+  opacity: .42;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal-packet {
+    animation: signal-orbit var(--motion-orbit) linear infinite;
+    animation-play-state: paused;
+  }
+
+  .signal-packet-two {
+    animation-delay: -4.5s;
+    animation-direction: reverse;
+  }
+
+  :root[data-motion="running"] .systems-concept[data-in-view="true"] .signal-packet {
+    animation-play-state: running;
+    opacity: .9;
+  }
+
+  @keyframes signal-orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}

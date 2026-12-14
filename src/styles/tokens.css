@@ -21,7 +21,11 @@
   --radius-medium: 1.25rem;
   --radius-large: 2rem;
   --control-size: 2.75rem;
-  --ease-standard: cubic-bezier(.2, .8, .2, 1);
+  --ease-standard: cubic-bezier(.23, 1, .32, 1);
   --motion-fast: 140ms;
   --motion-medium: 220ms;
+  --motion-reveal: 600ms;
+  --motion-stagger: 60ms;
+  --motion-orbit: 10s;
+  --motion-transfer: 3200ms;
 }

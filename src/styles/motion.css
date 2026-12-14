@@ -1,0 +1,112 @@
+/* Motion is enhancement: nothing starts hidden and reading never waits for it. */
+.hero-utilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.hero-utilities .eyebrow { margin: 0; }
+.motion-control {
+  display: inline-flex;
+  flex-shrink: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: .7rem;
+}
+.motion-control .icon { width: .9rem; height: .9rem; }
+.motion-control-state { color: var(--color-primary); font-weight: 600; }
+.motion-control:disabled { cursor: default; }
+.reading-progress {
+  position: fixed;
+  z-index: 25;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  pointer-events: none;
+}
+.reading-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+:root[dir="rtl"] .reading-progress-fill { transform-origin: right center; }
+
+/* Static fine-grid surfaces give the moving signals a technical context. */
+.project-artwork {
+  position: relative;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-diagram-line) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-diagram-line) 8%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.generic-artwork {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-diagram-line) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-diagram-line) 8%, transparent) 1px, transparent 1px),
+    radial-gradient(ellipse at 30% 20%, var(--color-tint), var(--color-preview));
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+}
+.diagram-connector { position: relative; }
+.diagram-connector::after {
+  position: absolute;
+  inset-block-start: .2rem;
+  inset-inline-start: calc(50% - .15rem);
+  width: .3rem;
+  height: .3rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  opacity: 0;
+  content: '';
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagram-connector::after {
+    animation: diagram-transfer var(--motion-transfer) linear infinite;
+    animation-play-state: paused;
+  }
+  :root[data-motion="running"] .lan-artwork[data-in-view="true"] .diagram-connector::after {
+    animation-play-state: running;
+  }
+  @keyframes diagram-transfer {
+    0%, 10% { opacity: 0; transform: translateY(0); }
+    20% { opacity: 1; transform: translateY(0); }
+    65% { opacity: 1; transform: translateY(2rem); }
+    75%, 100% { opacity: 0; transform: translateY(2rem); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :root[data-motion="running"]:not([data-input="keyboard"]) .project-visual { perspective: 1000px; }
+  :root[data-motion="running"]:not([data-input="keyboard"]) .project-artwork {
+    transition: transform var(--motion-medium) var(--ease-standard);
+  }
+  :root[data-motion="running"]:not([data-input="keyboard"]) .project-visual:hover .project-artwork {
+    transform: rotateX(2deg) rotateY(-3deg);
+  }
+  :root[data-motion="running"]:not([data-input="keyboard"]) :is(.portfolio-button, .project-links a, .header-work-link, .back-to-top) .icon {
+    transition: transform var(--motion-fast) var(--ease-standard);
+  }
+  :root[data-motion="running"]:not([data-input="keyboard"]) :is(.project-links a, .header-work-link, .back-to-top):hover .icon {
+    transform: translate(2px, -2px);
+  }
+  :root[data-motion="running"]:not([data-input="keyboard"]) .button-primary:hover .icon {
+    transform: translateY(2px);
+  }
+  .motion-control:hover { border-color: var(--color-primary); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-packet, .diagram-connector::after { display: none; }
+}

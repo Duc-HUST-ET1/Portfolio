@@ -1,6 +1,8 @@
-type IconName = 'arrow-up-right' | 'arrow-right' | 'arrow-down' | 'chevron-down' | 'code' | 'layers' | 'network' | 'sun' | 'moon' | 'monitor' | 'github' | 'check' | 'search' | 'server' | 'database' | 'globe';
+type IconName = 'arrow-up-right' | 'arrow-right' | 'arrow-down' | 'chevron-down' | 'code' | 'layers' | 'network' | 'sun' | 'moon' | 'monitor' | 'github' | 'check' | 'search' | 'server' | 'database' | 'globe' | 'pause' | 'play';
 
 const paths: Record<IconName, string> = {
+  pause: 'M8 5v14M16 5v14',
+  play: 'm8 4 12 8-12 8V4Z',
   'arrow-up-right': 'M7 17 17 7M7 7h10v10',
   'arrow-right': 'M4 12h16m-6-6 6 6-6 6',
   'arrow-down': 'M12 4v16m-6-6 6 6 6-6',
