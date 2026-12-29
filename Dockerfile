@@ -1,0 +1,7 @@
+# Image rỗng, chỉ có một file chạy: không shell, không gói hệ điều hành cần vá
+FROM joseluisq/static-web-server:2.44.4@sha256:9816c7236b4ff2b591f0866870943efd56887803bf6fd4e7d7195790933b58d9
+COPY server.toml /etc/server.toml
+COPY harbor/ /public/
+ENV SERVER_CONFIG_FILE=/etc/server.toml
+USER 65532:65532
+EXPOSE 8080

@@ -1,0 +1,118 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: portfolio:${{ github.sha }}
+
+jobs:
+  kiem-tra:
+    name: Build, quét, staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Action được ghim theo mã commit: tag có thể bị trỏ lại, mã commit thì không
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: "Build: kiểm tra cú pháp và ghi số phiên bản"
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node --check --input-type=module < harbor/app.js
+          jq -n --arg commit "$GITHUB_SHA" --arg time "$(date -u +%FT%TZ)" --arg run "$RUN_URL" \
+            '{commit: $commit, time: $time, run: $run}' > harbor/version.json
+
+      - name: "Build: tạo image"
+        run: docker build -t "$IMAGE" .
+
+      - name: "Quét: lỗ hổng và lộ khoá trong image"
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0
+          image-ref: ${{ env.IMAGE }}
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+      # Server là một file chạy duy nhất nên Trivy không thấy thư viện bên trong image,
+      # phải quét danh sách thư viện của đúng phiên bản đang dùng
+      - name: "Quét: tải danh sách thư viện của server"
+        run: |
+          v="$(sed -nE 's/^FROM joseluisq\/static-web-server:([0-9.]+)@.*/\1/p' Dockerfile)"
+          test -n "$v"
+          mkdir -p "$RUNNER_TEMP/server"
+          curl -fsSL "https://raw.githubusercontent.com/static-web-server/static-web-server/v$v/Cargo.lock" -o "$RUNNER_TEMP/server/Cargo.lock"
+
+      - name: "Quét: thư viện của server"
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0
+          scan-type: fs
+          scan-ref: ${{ runner.temp }}/server
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: "Quét: cấu hình Dockerfile"
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0
+          scan-type: config
+          scan-ref: .
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+
+      - name: "Staging: chạy thử image và smoke test"
+        run: |
+          docker run -d --name staging --read-only --cap-drop ALL -p 8080:8080 "$IMAGE"
+          CONTAINER=1 DELAY=1 scripts/smoke.sh http://127.0.0.1:8080 "$GITHUB_SHA"
+
+      - name: Log khi staging hỏng
+        if: failure()
+        run: docker logs staging || true
+
+      - name: Đóng gói đúng bộ file vừa được kiểm tra
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: harbor
+
+  production:
+    name: Production
+    if: github.event_name == 'push'
+    needs: kiem-tra
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Xác nhận production chạy đúng bản
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: DELAY=6 scripts/smoke.sh "$PAGE_URL" "$GITHUB_SHA"

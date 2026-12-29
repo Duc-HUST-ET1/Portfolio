@@ -1,0 +1,20 @@
+[general]
+host = "0.0.0.0"
+port = 8080
+root = "/public"
+health = true
+compression = true
+security-headers = false
+cache-control-headers = false
+
+[advanced]
+
+# Tên file không có mã băm nên trình duyệt phải hỏi lại mỗi lần
+[[advanced.headers]]
+source = "**"
+[advanced.headers.headers]
+Cache-Control = "no-cache"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+Content-Security-Policy = "default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.170.0/; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"

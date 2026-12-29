@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Trần Anh Đức, DevOps</title>
+<meta name="claude:search" content="Portfolio 3D tương tác của một DevOps engineer. Hàng nghìn container ở bến cảng ban đêm xếp thành tên và thành hình từng dự án; người xem bấm để phá và xem chúng tự về chỗ cũ. Interactive Three.js WebGL developer portfolio, scroll-driven, self-healing containers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,300..900&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body data-text="none">
+<canvas id="scene" aria-hidden="true"></canvas><div id="shade"></div>
+<nav aria-label="Chính"><a href="#dau">Trần Anh Đức</a><a href="#du-an">Dự án</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#lien-he">Liên hệ</a></nav>
+<main>
+<section id="dau" data-f="name" data-text="none">
+ <h1>Cứ phá thử đi. Nó tự về chỗ cũ.</h1>
+ <p>Tôi là Đức, DevOps engineer. Tôi dựng hệ thống biết tự phục hồi. Bấm vào bất kỳ container nào để kiểm chứng.</p>
+ <div class="row"><button id="one">Phá một góc</button><button id="all" class="alt">Phá hết</button></div>
+</section>
+<section class="job" id="du-an" data-f="pipe" data-text="side"><div><h2>Pipeline CI/CD</h2>
+ <p>Mỗi commit đi qua bốn cổng: build, quét lỗ hổng, staging, production. Một cổng hỏng thì cả băng chuyền dừng, không có gì lọt ra production.</p>
+ <div class="row"><button id="gate">Làm hỏng cổng quét</button></div>
+ <dl><div><dt>Kết quả</dt><dd>Mẫu: thời gian deploy trước và sau, số lần phải lùi bản.</dd></div><div><dt>Công cụ</dt><dd>GitHub Actions, Docker, Trivy</dd></div></dl></div></section>
+<section class="job" data-f="loop" data-text="side"><div><h2>Cụm GitOps</h2>
+ <p>Git giữ trạng thái mong muốn, cụm liên tục so sánh và tự sửa khi lệch. Đây là vòng lặp đứng sau trò phá container ở đầu trang.</p>
+ <dl><div><dt>Kết quả</dt><dd>Mẫu: số dịch vụ, số môi trường, thời gian dựng lại từ đầu.</dd></div><div><dt>Công cụ</dt><dd>Kubernetes, Argo CD, Helm</dd></div></dl></div></section>
+<section class="job" data-f="graph" data-text="side"><div><h2>Giám sát</h2>
+ <p>Metric và log gom về một chỗ. Cảnh báo gắn với điều người dùng cảm nhận được, để điện thoại chỉ reo khi thật sự cần.</p>
+ <dl><div><dt>Kết quả</dt><dd>Mẫu: thời gian phát hiện sự cố, số cảnh báo thừa đã cắt.</dd></div><div><dt>Công cụ</dt><dd>Prometheus, Grafana, Loki</dd></div></dl></div></section>
+<section class="job" data-f="site" data-text="side"><div><h2>Chính trang này</h2>
+ <p>Mỗi container bạn thấy là một vật thể có vị trí mong muốn riêng. Con số ở góc màn hình đếm trực tiếp bao nhiêu cái đang đúng chỗ.</p>
+ <dl><div><dt id="ver-label">Cách deploy</dt><dd id="ver">Mỗi lần đẩy code: build image, quét lỗ hổng, chạy thử, rồi mới lên production.</dd></div><div><dt>Công cụ</dt><dd>Three.js, Docker, Trivy, GitHub Actions</dd></div></dl></div></section>
+<section id="kinh-nghiem" data-f="aisle" data-text="mid">
+ <div><h2>Kinh nghiệm</h2><p>Đi dọc bãi container, từ hiện tại về lúc bắt đầu.</p></div>
+ <div><p class="when">2025 đến nay</p><h3>Vị trí hiện tại, tên công ty</h3><p>Mẫu: hệ thống bạn phụ trách, quy mô, và thay đổi lớn nhất bạn tạo ra.</p></div>
+ <div><p class="when">2024</p><h3>Vị trí trước, tên công ty</h3><p>Mẫu: một hoặc hai việc cụ thể, kèm kết quả.</p></div>
+ <div><p class="when">2023</p><h3>Trường và ngành học</h3><p>Mẫu: đồ án hoặc hoạt động liên quan đến hạ tầng.</p></div>
+ <div><h3>Công cụ hay dùng</h3><ul><li>Build<span>Docker, GitHub Actions, Jenkins</span></li><li>Hạ tầng<span>Terraform, Ansible, AWS</span></li><li>Vận hành<span>Kubernetes, Helm, Argo CD</span></li><li>Theo dõi<span>Prometheus, Grafana, Loki</span></li></ul></div>
+</section>
+<section id="lien-he" data-f="prompt" data-text="none">
+ <h2>Có hệ thống cần giữ cho chạy?</h2>
+ <div class="row"><a class="btn" href="mailto:email@cuaban.com">email@cuaban.com</a><a class="btn alt" href="https://github.com">GitHub</a><a class="btn alt" href="https://www.linkedin.com">LinkedIn</a></div>
+ <p class="note">Kinh nghiệm, công cụ, kết quả dự án và liên hệ đang là nội dung mẫu.</p>
+</section>
+</main>
+<div id="tags" aria-hidden="true"></div>
+<div id="hud" role="status" aria-live="off"><b id="cnt">Đang tải bến cảng</b><span id="msg"></span></div>
+<script type="module" src="app.js"></script></body></html>
